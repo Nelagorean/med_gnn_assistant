@@ -1,0 +1,16 @@
+torch>=2.3.0
+torch-geometric>=2.6.0
+torch-scatter
+torch-sparse
+torch-cluster
+torch-spline-conv
+pandas
+numpy
+scikit-learn>=1.3.0
+tqdm
+matplotlib>=3.8
+gymnasium
+stable-baselines3
+torchviz
+gymnasium
+stable-baselines3

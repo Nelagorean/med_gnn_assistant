@@ -1,0 +1,54 @@
+digraph Architecture {
+	nodesep=0.5 rankdir=BT ranksep=0.8
+	fontname=Arial
+	subgraph cluster_level1 {
+		bgcolor="#f9f9f9" label="УРОВЕНЬ 1: СБОР И ПРЕДОБРАБОТКА ДАННЫХ" labelloc=t
+		EHR [label="EHR
+(Медкарты)" fillcolor=white shape=box style=filled]
+		ACC [label="Акселеро-
+метрия (тремор)" fillcolor=white shape=box style=filled]
+		MIC [label="Микрофон
+(речь)" fillcolor=white shape=box style=filled]
+		VID [label="Видео-
+анализ (походка)" fillcolor=white shape=box style=filled]
+		PRE [label="Нормализация и векторизация данных" fillcolor="#e1f5fe" shape=rectangle style="rounded,filled"]
+		EHR -> PRE
+		ACC -> PRE
+		MIC -> PRE
+		VID -> PRE
+	}
+	subgraph cluster_level2 {
+		bgcolor="#f0f4c3" label="УРОВЕНЬ 2: ГРАФОВЫЙ ДВИЖОК (PyTorch Geometric / HeteroData)" labelloc=t
+		"GRAPH" [label=<
+            <TABLE BORDER="0" CELLBORDER="0" CELLSPACING="10">
+                <TR>
+                    <TD PORT="s1">○ Симптом</TD>
+                    <TD>──indicates──&gt;</TD>
+                    <TD PORT="d1">○ Заболевание</TD>
+                </TR>
+                <TR>
+                    <TD PORT="p1">○ Пациент</TD>
+                    <TD>──has_symptom──&gt;</TD>
+                    <TD>○ Симптом</TD>
+                </TR>
+            </TABLE>
+        > shape=none]
+	}
+	subgraph cluster_level3 {
+		bgcolor="#e8f5e9" label="УРОВЕНЬ 3: МАШИНА ВЫВОДА" labelloc=t
+		GCN [label="GCN
+AUC 0.81" fillcolor=white shape=box style=filled]
+		GAT [label="GAT
+AUC 0.84" fillcolor=white shape=box style=filled]
+		HGT [label="HGT (предложенный)
+AUC 0.89 ★" fillcolor="#c8e6c9" penwidth=2 shape=box style=filled]
+		OUT [label="Вероятности диагнозов МКБ-10" fillcolor="#fff9c4" shape=rectangle style="rounded,filled"]
+		GCN -> OUT
+		GAT -> OUT
+		HGT -> OUT
+	}
+	PRE -> "GRAPH" [label="Загрузка в HeteroData"]
+	"GRAPH" -> GCN [style=dashed]
+	"GRAPH" -> GAT [style=dashed]
+	"GRAPH" -> HGT [color="#2e7d32" style=bold]
+}
